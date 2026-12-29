@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>С Новым годом!</title>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--sky:#10254a;--deep:#081430;--snow:#f3f7ff;--gold:#ffc857;--berry:#b8324f}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(var(--deep),var(--sky)) fixed;color:var(--snow);font:18px/1.7 Nunito,sans-serif;text-align:center}
+main{position:relative;max-width:620px;margin:auto;padding:48px 20px}
+h1{font:400 clamp(48px,13vw,84px)/1.1 Lobster,cursive;color:var(--gold);margin:0 0 24px}
+.wishes{white-space:pre-line;margin:0 0 36px}
+.frame{border:8px solid var(--berry);border-radius:20px;overflow:hidden;background:var(--deep)}
+video{display:block;width:100%;max-height:75vh}
+.soon{padding:64px 20px}
+.btn{display:inline-block;margin-top:24px;padding:14px 32px;border-radius:40px;background:var(--gold);color:var(--deep);font-weight:700;text-decoration:none}
+[hidden]{display:none!important}
+.flake{position:fixed;top:-10px;border-radius:50%;background:var(--snow);opacity:.6;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(30px,105vh)}}
+@media(prefers-reduced-motion:reduce){.flake{display:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>С Новым годом!</h1>
+<p class="wishes" id="wishes"></p>
+<div class="frame">
+  <p class="soon" id="soon">Здесь скоро появится видео-сюрприз 🎄<br>Загляните чуть позже.</p>
+  <video id="video" controls playsinline preload="metadata" hidden></video>
+</div>
+<a class="btn" id="download" download hidden>Скачать видео</a>
+</main>
+<script>
+// ===== МЕНЯТЬ ТОЛЬКО ЗДЕСЬ =====
+const WISHES = `Пусть в новом году будет много тепла,
+радостных встреч и добрых новостей.`;
+const VIDEO = "video.mp4"; // положите видео с этим именем рядом со страницей
+// ================================
+
+document.getElementById("wishes").textContent = WISHES;
+const video = document.getElementById("video");
+const link = document.getElementById("download");
+video.addEventListener("loadedmetadata", () => {
+  video.hidden = false;
+  link.hidden = false;
+  document.getElementById("soon").hidden = true;
+});
+link.href = VIDEO;
+video.src = VIDEO;
+
+for (let i = 0; i < 40; i++) {
+  const f = document.createElement("i");
+  const s = 2 + Math.random() * 5;
+  f.className = "flake";
+  f.style.cssText = `left:${Math.random()*100}vw;width:${s}px;height:${s}px;animation-duration:${8+Math.random()*10}s;animation-delay:-${Math.random()*18}s`;
+  document.body.appendChild(f);
+}
+</script>
+</body>
+</html>
